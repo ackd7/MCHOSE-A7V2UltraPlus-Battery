@@ -12,19 +12,19 @@ Unicode true
 !include "FileFunc.nsh"
 
 !ifndef APP_VERSION
-  !define APP_VERSION "4.2.1"
+  !define APP_VERSION "5.0.0"
 !endif
 !ifndef PRODUCT_VERSION
-  !define PRODUCT_VERSION "4.2.1"
+  !define PRODUCT_VERSION "5.0.0"
 !endif
 
 !define APP_NAME      "MCHOSE A7 V2 Ultra+ Battery"
 !define APP_EXE       "MCHOSE-A7V2UltraPlus-Battery.exe"
 !define APP_PUBLISHER "ackd7"
 !define APP_REGKEY    "Software\Microsoft\Windows\CurrentVersion\Uninstall\MCHOSE-A7V2UltraPlus-Battery"
-!define APP_ICON_SRC  "..\app\src\desktopMain\resources\app.ico"
-!ifndef SOURCE_DIR
-  !define SOURCE_DIR "..\app\build\compose\binaries\main\app\MCHOSE-A7V2UltraPlus-Battery"
+!define APP_ICON_SRC  "..\assets\app.ico"
+!ifndef SOURCE_EXE
+  !define SOURCE_EXE "..\target\release\MCHOSE-A7V2UltraPlus-Battery.exe"
 !endif
 !ifndef OUT_DIR
   !define OUT_DIR "..\dist"
@@ -75,8 +75,10 @@ Section "主程序（必需）" SecMain
   nsExec::Exec 'taskkill /F /IM A7Battery.exe'
   Sleep 300
 
+  RMDir /r "$INSTDIR\runtime"
+  RMDir /r "$INSTDIR\app"
   SetOutPath "$INSTDIR"
-  File /r "${SOURCE_DIR}\*.*"
+  File "/oname=$INSTDIR\${APP_EXE}" "${SOURCE_EXE}"
   ; 随程序一并安装独立图标文件，快捷方式显式引用它可彻底绕过 Windows 旧 exe 图标缓存
   File "/oname=$INSTDIR\app.ico" "${APP_ICON_SRC}"
 
@@ -131,7 +133,7 @@ Section "开机自动启动" SecStartup
 SectionEnd
 
 !insertmacro MUI_FUNCTION_DESCRIPTION_BEGIN
-  !insertmacro MUI_DESCRIPTION_TEXT ${SecMain}    "主程序与内置运行时（约 65 MB）。"
+  !insertmacro MUI_DESCRIPTION_TEXT ${SecMain}    "原生 Rust 单文件主程序（约 1 MB，无需任何额外运行时）。"
   !insertmacro MUI_DESCRIPTION_TEXT ${SecDesktop} "在桌面创建「${APP_NAME}」快捷方式。"
   !insertmacro MUI_DESCRIPTION_TEXT ${SecStartup} "开机时自动在后台静默启动，托盘常驻。"
 !insertmacro MUI_FUNCTION_DESCRIPTION_END

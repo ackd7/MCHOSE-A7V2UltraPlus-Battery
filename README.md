@@ -1,163 +1,126 @@
 # MCHOSE A7 V2 Ultra+ Battery
 
 <p align="center">
-  <b><a href="#简体中文">简体中文</a></b> &nbsp;|&nbsp; <b><a href="#english">English</a></b>
+  <b><a href="#绠€浣撲腑鏂?>绠€浣撲腑鏂?/a></b> &nbsp;|&nbsp; <b><a href="#english">English</a></b>
 </p>
 
-> 给 **迈从 MCHOSE A7 V2 Ultra+** 无线鼠标用的 Windows 托盘电量与配置工具：直读厂商 HID 协议获取精确电量，支持 DPI / 回报率调节、低电量提醒、深浅色外观与静默开机自启。
->
-> A lightweight Windows system tray battery monitor and configuration utility for the **MCHOSE A7 V2 Ultra+** wireless mouse — reads exact battery level directly via the vendor HID protocol, with DPI / polling-rate tuning, low-battery alerts, light/dark themes, and silent autostart.
+> 缁?**杩堜粠 MCHOSE A7 V2 Ultra+** 鏃犵嚎榧犳爣鐢ㄧ殑 Windows 鎵樼洏鐢甸噺涓庨厤缃伐鍏凤細鐩磋鍘傚晢 HID 鍗忚鑾峰彇绮剧‘鐢甸噺锛屾敮鎸?DPI / 鍥炴姤鐜囪皟鑺傘€佷綆鐢甸噺鎻愰啋銆佹繁娴呰壊澶栬涓庨潤榛樺紑鏈鸿嚜鍚€?>
+> A lightweight Windows system tray battery monitor and configuration utility for the **MCHOSE A7 V2 Ultra+** wireless mouse 鈥?reads exact battery level directly via the vendor HID protocol, with DPI / polling-rate tuning, low-battery alerts, light/dark themes, and silent autostart.
 
 ---
 
-## 简体中文
+## 绠€浣撲腑鏂?
+鍩轰簬 **Kotlin + Compose Multiplatform** 閲嶅啓锛坴2.0 璧蜂粠 WPF 杩佺Щ锛夛紝鐣岄潰鍙傝€?[mochi-compose](https://github.com/feice11/mochi-compose) 鐨?iOS 寮忚璁¤瑷€锛氬垎缁勫崱鐗囥€佽鍐呭彂涓濆垎闅旂嚎銆佹偓娴兌鍥婃爣绛炬爮銆傚畨瑁呭寘鑷甫杩愯鏃讹紝鍙屽嚮鍗崇敤锛屾棤闇€棰濆瀹夎 .NET 鎴?JRE銆?
+### 鐗规€?
+**鐢甸噺鐪嬪緱鍑?*
 
-基于 **Kotlin + Compose Multiplatform** 重写（v2.0 起从 WPF 迁移），界面参考 [mochi-compose](https://github.com/feice11/mochi-compose) 的 iOS 式设计语言：分组卡片、行内发丝分隔线、悬浮胶囊标签栏。安装包自带运行时，双击即用，无需额外安装 .NET 或 JRE。
+- 鐩存帴璇诲彇 HID 鍘傚晢鍗忚杩斿洖鐨?**0鈥?00% 鍘熷鐢甸噺鍊?*锛岀粨鍚?*鍙岄噰鏍烽槻鎶栫‘璁?*涓庢棤绾垮湪绾夸綅锛坄linked`锛夋牎楠岋紝鍑忓皯鍞ら啋鎶栧姩涓庣绾胯剰璇绘暟
+- **鍏呯數鐢靛帇铏氶珮骞虫粦**锛氭彃鐢电灛闂撮攤鐢垫睜绔數鍘嬫姮鍗囧鑷村浐浠剁洿鎶?100% 鏃惰嚜鍔ㄦ寜鍏呯數閫熺巼骞虫粦鏄剧ず锛堝苟閫忔槑鏍囨敞鍘熷鍊硷級锛屽緟鍥轰欢纭銆屽凡鍏呮弧銆嶅悗鍑嗙‘鏄剧ず 100%
+- 鍖哄垎 **鍏呯數涓?/ 宸插厖婊?/ 鏀剧數涓?*锛岃瘑鍒?**USB 鏈夌嚎 / 2.4G 鏃犵嚎 / 钃濈墮**锛屽悗鍙板彧璇荤洃鍚?`Report 0x13` 涓诲姩鎺ㄩ€佸疄鐜版彃鎷斿厖鐢电嚎绉掔骇鎰熺煡
+- 榧犳爣浼戠湢鏃跺浐浠朵細杩斿洖鍏?0锛岀▼搴?*淇濈暀涓婁竴娆℃垚鍔熻鏁颁笌瀹為檯鏇存柊鏃堕棿**骞舵爣娉ㄣ€屼紤鐪犱腑銆嶏紝涓嶄細绐佺劧鍙樻垚 `--`
+- **4K 楂樻竻 1:1 鎵樼洏灏忓浘鏍?*锛氬渾瑙掓鏂瑰舰閫忔槑杈规 + 澶у彿 `Segoe UI` 绮椾綋鏁板瓧锛堟寜楂?鍏?涓?浣庣數閲忓彉鑹诧紝鍏呯數鏃跺彸涓婅甯︾繝缁块棯鐢佃鏍囷紝浼戠湢鏄剧ず `Zzz`锛夛紝鑷姩閫傞厤 Windows 娣?娴呬换鍔℃爮涓庝换鎰?DPI 缂╂斁
 
-### 特性
+**榧犳爣閰嶇疆鑳芥敼**
 
-**电量看得准**
+- **DPI**锛?脳2 鍙鍖栨。浣嶇煩闃典竴鐩簡鐒讹紝鐐归€夊嵆鍒囨崲褰撳墠妗ｏ紱鎻愪緵蹇嵎棰勮 Chips銆佸畬鏁翠笅鎷夊強**鑷畾涔?100鈥?2000锛堟敮鎸?卤100 寰皟锛?*
+- **鍥炴姤鐜?*锛?脳2 鍙鍖栬兌鍥婄煩闃碉紙125 / 500 / 1000 / 2000 / 4000 / 8000 Hz锛夛紝**鏀寔鍚姩鑷姩鍥炶**锛屽啓鍏ュ悗鎺夌數涓嶄涪
+- 鍚姩鏃?*鑷姩璇诲彇**褰撳墠閰嶇疆锛屽垏椤垫垨閲嶅紑绐楀彛涓嶄涪澶憋紱HID 璇诲啓鍔犱簰鏂ラ攣锛岄伩鍏嶄笌鐢甸噺杞骞跺彂鍐茬獊
 
-- 直接读取 HID 厂商协议返回的 **0–100% 原始电量值**，结合**双采样防抖确认**与无线在线位（`linked`）校验，减少唤醒抖动与离线脏读数
-- **充电电压虚高平滑**：插电瞬间锂电池端电压抬升导致固件直报 100% 时自动按充电速率平滑显示（并透明标注原始值），待固件确认「已充满」后准确显示 100%
-- 区分 **充电中 / 已充满 / 放电中**，识别 **USB 有线 / 2.4G 无线 / 蓝牙**，后台只读监听 `Report 0x13` 主动推送实现插拔充电线秒级感知
-- 鼠标休眠时固件会返回全 0，程序**保留上一次成功读数与实际更新时间**并标注「休眠中」，不会突然变成 `--`
-- **4K 高清 1:1 托盘小图标**：圆角正方形透明边框 + 大号 `Segoe UI` 粗体数字（按高/充/中/低电量变色，充电时右上角带翠绿闪电角标，休眠显示 `Zzz`），自动适配 Windows 深/浅任务栏与任意 DPI 缩放
+**鐢ㄨ捣鏉ョ渷蹇?*
 
-**鼠标配置能改**
+- **鍗曞疄渚嬮檺鍒?*锛氶噸澶嶆墦寮€蹇嵎鏂瑰紡鑷姩鍞ら啋宸插湪鎵樼洏杩愯鐨勭獥鍙ｏ紝涓嶄細澶氬紑鍐茬獊
+- **鎵樼洏甯搁┗**锛氬乏閿偣鍑绘墭鐩樺浘鏍囧嵆鍙墦寮€/杩樺師涓婚潰鏉匡紝鍙抽敭鑿滃崟鎻愪緵鐘舵€佹憳瑕併€佹墦寮€ / 绔嬪嵆鍒锋柊 / 閫€鍑?- **闈欓粯寮€鏈鸿嚜鍚?*锛氬啓褰撳墠鐢ㄦ埛鍚姩椤癸紙鏃犻渶绠＄悊鍛樻潈闄愶級锛屽紑鏈轰互 `--minimized` 闈欓粯椹荤暀浠诲姟鏍忔墭鐩橈紝涓嶄富鍔ㄥ脊鍑轰富鐣岄潰
+- **浣庣數閲忔彁閱?*锛氱數閲忛檷鍒伴槇鍊硷紙榛樿 30%锛? 妗ｅ揩鎹锋寜閽湪 10鈥?0% 闂翠竴閿€夋嫨锛夋椂閫氳繃鎵樼洏姘旀场鎻愰啋涓€娆★紝鐢甸噺鍥炲崌鍚庤嚜鍔ㄩ噸鏂板緟鍛?- **鍒锋柊闂撮殧**锛氬垎娈垫粦鍔ㄨ兌鍥?15 / 30 / 90 绉掍竴閿垏鎹㈠嵆鏃剁敓鏁堬紱鎵嬪姩鍒锋柊鍦ㄥ悗鍙板紓姝ユ墽琛屼笉鍗＄晫闈?- **鑷姩妫€鏌ユ洿鏂?*锛氭瘡娆″惎鍔ㄦ鏌?GitHub Releases锛屽彂鐜版柊鐗堟湰鍦ㄨ缃噷鎻愮ず锛堝彲鍏抽棴锛夛紝璁剧疆椤靛彲鏌ョ湅**鍘嗗彶鐗堟湰鏇存柊鍐呭**
 
-- **DPI**：3×2 可视化档位矩阵一目了然，点选即切换当前档；提供快捷预设 Chips、完整下拉及**自定义 100–42000（支持 ±100 微调）**
-- **回报率**：3×2 可视化胶囊矩阵（125 / 500 / 1000 / 2000 / 4000 / 8000 Hz），**支持启动自动回读**，写入后掉电不丢
-- 启动时**自动读取**当前配置，切页或重开窗口不丢失；HID 读写加互斥锁，避免与电量轮询并发冲突
+**鐣岄潰涓庡姩鏁?*
 
-**用起来省心**
+- 绾壊 **G2 杩炵画瓒呮き鍦?*鍗＄墖璁捐锛屾í鍚戣嚜閫傚簲绐楀彛锛堝灞忎袱鍒?/ 绐勫睆鍗曞垪锛?- **娴呰壊 / 娣辫壊 / 璺熼殢绯荤粺**涓夋鑳跺泭澶栬鍒囨崲锛屼富绐楀彛涓庢墭鐩樺彸閿彍鍗曞悓姝ュ嵆鏃剁敓鏁?- 寮圭哀鎸夊帇鍙嶉銆佹粦鍔ㄥ垏椤典笌骞虫粦鐢甸噺鏁板瓧杩囨浮鍔ㄦ晥
+- 鏋佺畝鏃犺竟妗嗚瀺鍏ュ紡鏍囬鏍忥細甯﹀簲鐢ㄥ浘鏍囥€佸疄鏃剁數閲忓井鑳跺泭涓庡崟涓叧闂寜閽紙闅愯棌鍒版墭鐩橈級锛屾敮鎸佹嫋鍔ㄤ笌 Windows 11 鍘熺敓鍦嗚
 
-- **单实例限制**：重复打开快捷方式自动唤醒已在托盘运行的窗口，不会多开冲突
-- **托盘常驻**：左键点击托盘图标即可打开/还原主面板，右键菜单提供状态摘要、打开 / 立即刷新 / 退出
-- **静默开机自启**：写当前用户启动项（无需管理员权限），开机以 `--minimized` 静默驻留任务栏托盘，不主动弹出主界面
-- **低电量提醒**：电量降到阈值（默认 30%，7 档快捷按钮在 10–50% 间一键选择）时通过托盘气泡提醒一次，电量回升后自动重新待命
-- **刷新间隔**：分段滑动胶囊 15 / 30 / 90 秒一键切换即时生效；手动刷新在后台异步执行不卡界面
-- **自动检查更新**：每次启动检查 GitHub Releases，发现新版本在设置里提示（可关闭），设置页可查看**历史版本更新内容**
+### 鏀寔璁惧
 
-**界面与动效**
-
-- 纯色 **G2 连续超椭圆**卡片设计，横向自适应窗口（宽屏两列 / 窄屏单列）
-- **浅色 / 深色 / 跟随系统**三段胶囊外观切换，主窗口与托盘右键菜单同步即时生效
-- 弹簧按压反馈、滑动切页与平滑电量数字过渡动效
-- 极简无边框融入式标题栏：带应用图标、实时电量微胶囊与单个关闭按钮（隐藏到托盘），支持拖动与 Windows 11 原生圆角
-
-### 支持设备
-
-| 设备 | VID | HID 通道 | 说明 |
+| 璁惧 | VID | HID 閫氶亾 | 璇存槑 |
 | --- | --- | --- | --- |
-| 迈从 MCHOSE A7 V2 Ultra+ | `3837` | `FF01` / 65 字节 Feature | 有线 `PID 100B`、2.4G 接收器 `PID 4021`、MagDock `PID 1012` |
+| 杩堜粠 MCHOSE A7 V2 Ultra+ | `3837` | `FF01` / 65 瀛楄妭 Feature | 鏈夌嚎 `PID 100B`銆?.4G 鎺ユ敹鍣?`PID 4021`銆丮agDock `PID 1012` |
 
-#### 协议（实机逆向验证）
+#### 鍗忚锛堝疄鏈洪€嗗悜楠岃瘉锛?
+鐢甸噺锛坄0x11` 鎶ュ憡鏃忥級锛?
+- `SET_FEATURE(reportId=0x11, ~cmd, 0xFF...)`锛歚0x03` = bond 鍞ら啋锛宍0x06` = ost 鏌ヨ
+- 姣忎釜鍛戒护鍚庡浐浠跺洖 interrupt-IN ACK锛坄e5 03` / `e5 06`锛夛紝闅忓悗杞 `GET_FEATURE`
+- Feature 鍦ㄤ袱涓?bank 闂翠氦鏇匡紙XOR `0xFF` 涓庢槑鏂囷級锛岃В鐮佸悗 payload锛?  `[0..1]` VID銆乣[8] & 7` 杩炴帴鏂瑰紡銆乣[8] & 0x08` 鏃犵嚎鍦ㄧ嚎浣嶏紙`linked`锛夈€乣[9]` 鐢甸噺鐧惧垎姣斻€乣[10]` 鍏呯數鐘舵€侊紙`0` 鏀剧數 / `1` 鍏呯數涓?/ `2` 宸插厖婊★級
 
-电量（`0x11` 报告族）：
+DPI / 鍥炴姤鐜囷紙鍚屼竴鍗忚鏃忕殑鍘傚晢鍛戒护锛夛細
 
-- `SET_FEATURE(reportId=0x11, ~cmd, 0xFF...)`：`0x03` = bond 唤醒，`0x06` = ost 查询
-- 每个命令后固件回 interrupt-IN ACK（`e5 03` / `e5 06`），随后轮询 `GET_FEATURE`
-- Feature 在两个 bank 间交替（XOR `0xFF` 与明文），解码后 payload：
-  `[0..1]` VID、`[8] & 7` 连接方式、`[8] & 0x08` 无线在线位（`linked`）、`[9]` 电量百分比、`[10]` 充电状态（`0` 放电 / `1` 充电中 / `2` 已充满）
+- 鍐?DPI `SET_FEATURE(0x11, ~0x40, ...)`锛氭湁绾?2.4G 妗ｄ綅 + 6 妗ｅ師濮?DPI锛坲16 LE锛? 鍚敤妗ｆ暟
+- 鍐欏洖鎶ョ巼 `SET_FEATURE(0x11, ~0x41, usbRate, freeRate)`锛?K 鍨嬪彿 `0鈫?25, 1鈫?00, 2鈫?000, 3鈫?000, 4鈫?000, 5鈫?000 Hz`
+- 璇诲畬鏁撮厤缃?`SET/GET_FEATURE(0x12, ~0x67)`锛氳В鏋?6 妗?DPI銆佸綋鍓嶆。浣嶏紙浣?4 浣嶏級涓庢棤绾?鏈夌嚎鍥炴姤鐜囷紙楂?4 浣嶏級
+- 璁惧涓诲姩鎺ㄩ€?`Report 0x13`锛圶OR `0xFF`锛屽瓙绫诲瀷 `0xE2` / `0x1D`锛夛細鍘熷鎶ユ枃 `raw[4]` 鍏呯數鐘舵€併€乣raw[5]` 鐢甸噺鐧惧垎姣?
+宸茬煡娉ㄦ剰浜嬮」锛?
+- **璇诲彇鏍￠獙**锛氫紤鐪犳垨鍗婃埅鏁版嵁浼氳繑鍥炰贡鍊硷紝绋嬪簭鏍￠獙鍏。鍏ㄩ儴钀藉湪 100鈥?2000 涓斾负 10 鐨勬暣鏁板€嶏紝鍚﹀垯瑙嗕负澶辫触閲嶈瘯
+- **鍏呯數鐢靛帇骞虫粦**锛氭棤绾块紶鏍囧厖鐢电灛闂寸鐢靛帇鎶崌浼氳鍥轰欢鐩存帴鎶?100%锛岀▼搴忓湪 `chargeStatus == 1`锛堝厖鐢典腑鏈弧锛夋椂鑷姩骞虫粦锛岀洿鍒?`chargeStatus == 2`锛堝凡鍏呮弧锛?
+> 鍗忚鍙傝€冨苟鎰熻阿 [sdparklab/Voltide](https://github.com/sdparklab/Voltide)銆乕icepie/mchose-linux](https://github.com/icepie/mchose-linux)銆乕Tensyd/mchose-battery](https://github.com/Tensyd/mchose-battery)銆乕LORQAQ/mchose-tray](https://github.com/LORQAQ/mchose-tray) 涓?[HifumiDaisuki01/MchoseBatteryTray](https://github.com/HifumiDaisuki01/MchoseBatteryTray) 绛夌ぞ鍖哄紑婧愰」鐩€?
+### 涓嬭浇涓庤繍琛?
+浠?[Releases](../../releases) 涓嬭浇鏈€鏂扮増鏈細
 
-DPI / 回报率（同一协议族的厂商命令）：
+- **瀹夎鍚戝锛堟帹鑽愶級**锛歚MCHOSE-A7V2UltraPlus-Battery-Setup-<鐗堟湰>.exe`
+  涓枃鍚戝锛屾寜褰撳墠鐢ㄦ埛瀹夎锛堟棤闇€绠＄悊鍛橈級銆傚畨瑁呮椂鍙嬀閫?**鍒涘缓妗岄潰蹇嵎鏂瑰紡**銆?*寮€鏈鸿嚜鍔ㄥ惎鍔?*锛涘嵏杞藉彲鍦ㄣ€岃缃?鈫?搴旂敤銆嶄腑瀹屾垚锛岀敤鎴烽厤缃細淇濈暀銆?- **MSI 瀹夎鍖?*锛歚MCHOSE-A7V2UltraPlus-Battery-<鐗堟湰>.msi`
+  绯荤粺绾?Windows Installer锛堣嫳鏂囧悜瀵硷級锛岃嚜鍔ㄥ垱寤哄紑濮嬭彍鍗曚笌妗岄潰蹇嵎鏂瑰紡銆?
+杩愯璇存槑锛?
+- 鎵嬪姩鍙屽嚮鍚姩鍗虫樉绀轰富绐楀彛锛涚偣鍑诲叧闂殣钘忓埌鎵樼洏锛屾渶灏忓寲缂╁皬鍒颁换鍔℃爮锛屽潎鍙偣鍑绘墭鐩樺皬鍥炬爣鍐嶆鎷夎捣
+- 寮€鏈鸿嚜鍚椂榛樿闈欓粯椹荤暀浠诲姟鏍忔墭鐩橈紝涓嶅脊鍑轰富绐楀彛
+- 鍙抽敭鎵樼洏鍥炬爣 鈫掋€岄€€鍑恒€嶆垨璁剧疆椤?鈫掋€岄€€鍑虹▼搴忋€嶅彲瀹屽叏閫€鍑?- 鏃犻渶鍘傚晢椹卞姩銆?*鏃犻渶棰濆杩愯鏃?*锛堝畨瑁呭寘鍐呯疆 JRE锛夛紝鏀寔 Windows 10 1903+ / Windows 11 x64
 
-- 写 DPI `SET_FEATURE(0x11, ~0x40, ...)`：有线/2.4G 档位 + 6 档原始 DPI（u16 LE）+ 启用档数
-- 写回报率 `SET_FEATURE(0x11, ~0x41, usbRate, freeRate)`：8K 型号 `0→125, 1→500, 2→1000, 3→2000, 4→4000, 5→8000 Hz`
-- 读完整配置 `SET/GET_FEATURE(0x12, ~0x67)`：解析 6 档 DPI、当前档位（低 4 位）与无线/有线回报率（高 4 位）
-- 设备主动推送 `Report 0x13`（XOR `0xFF`，子类型 `0xE2` / `0x1D`）：原始报文 `raw[4]` 充电状态、`raw[5]` 电量百分比
-
-已知注意事项：
-
-- **读取校验**：休眠或半截数据会返回乱值，程序校验六档全部落在 100–42000 且为 10 的整数倍，否则视为失败重试
-- **充电电压平滑**：无线鼠标充电瞬间端电压抬升会让固件直接报 100%，程序在 `chargeStatus == 1`（充电中未满）时自动平滑，直到 `chargeStatus == 2`（已充满）
-
-> 协议参考并感谢 [sdparklab/Voltide](https://github.com/sdparklab/Voltide)、[icepie/mchose-linux](https://github.com/icepie/mchose-linux)、[Tensyd/mchose-battery](https://github.com/Tensyd/mchose-battery)、[LORQAQ/mchose-tray](https://github.com/LORQAQ/mchose-tray) 与 [HifumiDaisuki01/MchoseBatteryTray](https://github.com/HifumiDaisuki01/MchoseBatteryTray) 等社区开源项目。
-
-### 下载与运行
-
-从 [Releases](../../releases) 下载最新版本：
-
-- **安装向导（推荐）**：`MCHOSE-A7V2UltraPlus-Battery-Setup-<版本>.exe`
-  中文向导，按当前用户安装（无需管理员）。安装时可勾选 **创建桌面快捷方式**、**开机自动启动**；卸载可在「设置 → 应用」中完成，用户配置会保留。
-- **MSI 安装包**：`MCHOSE-A7V2UltraPlus-Battery-<版本>.msi`
-  系统级 Windows Installer（英文向导），自动创建开始菜单与桌面快捷方式。
-
-运行说明：
-
-- 手动双击启动即显示主窗口；点击关闭隐藏到托盘，最小化缩小到任务栏，均可点击托盘小图标再次拉起
-- 开机自启时默认静默驻留任务栏托盘，不弹出主窗口
-- 右键托盘图标 →「退出」或设置页 →「退出程序」可完全退出
-- 无需厂商驱动、**无需额外运行时**（安装包内置 JRE），支持 Windows 10 1903+ / Windows 11 x64
-
-### 从源码构建
-
-需要 **JDK 21**（`gradlew` 会自动下载 Gradle 9.x）。
-
+### 浠庢簮鐮佹瀯寤?
+闇€瑕?**JDK 21**锛坄gradlew` 浼氳嚜鍔ㄤ笅杞?Gradle 9.x锛夈€?
 ```powershell
-# 编译
+# 缂栬瘧
 .\gradlew.bat :app:compileKotlinDesktop
 
-# 打包 MSI（产物：app/build/compose/binaries/main/msi/）
-.\gradlew.bat :app:packageMsi -PappVersion=4.2.1
+# 鎵撳寘 MSI锛堜骇鐗╋細app/build/compose/binaries/main/msi/锛?.\gradlew.bat :app:packageMsi -PappVersion=4.2.1
 
-# 打中文安装向导（需先装 NSIS，产物：dist/）
-makensis /DAPP_VERSION=4.2.1 /DPRODUCT_VERSION=4.2.1 installer/setup.nsi
+# 鎵撲腑鏂囧畨瑁呭悜瀵硷紙闇€鍏堣 NSIS锛屼骇鐗╋細dist/锛?makensis /DAPP_VERSION=4.2.1 /DPRODUCT_VERSION=4.2.1 installer/setup.nsi
 
-# 硬件自检（枚举设备、读电量、读配置）
-.\gradlew.bat :app:diag
+# 纭欢鑷锛堟灇涓捐澶囥€佽鐢甸噺銆佽閰嶇疆锛?.\gradlew.bat :app:diag
 ```
 
-### 目录结构
+### 鐩綍缁撴瀯
 
 ```text
 app/src/desktopMain/kotlin/top/ackd7/mchose/
-├── Main.kt                     # 入口：窗口、托盘、监控编排、低电量提醒
-├── interop/HidNative.kt        # HID 枚举、Feature 读写与并发锁（JNA）
-├── services/
-│   ├── MchoseHidProtocol.kt    # HID 厂商通道枚举与 ACK 公共封装
-│   ├── MchoseBatteryReader.kt  # 电量协议解析
-│   ├── MouseConfigService.kt   # DPI / 回报率读写协议
-│   ├── BatteryMonitor.kt       # 轮询调度（协程）
-│   ├── NativeTrayIcon.kt       # 系统托盘图标与点击事件
-│   ├── SingleInstance.kt       # 单实例文件锁与二次启动唤醒
-│   ├── AppSettings.kt          # 设置持久化（JSON）
-│   ├── Autostart.kt            # 开机自启（注册表）
-│   └── UpdateChecker.kt        # GitHub Releases 更新检查
-└── ui/
-    ├── App.kt                  # 三个页面 + 关于弹窗
-    ├── Theme.kt                # miuix 主题（浅色/深色/跟随系统）
-    └── mochi/                  # 按 mochi-compose 规范移植的组件
-        ├── MochiMotion.kt      # G2 连续超椭圆、按压缩放、分段胶囊与状态标签
-        ├── MochiList.kt        # 分组卡片 / 行 / 开关 / 主按钮 / 下拉
-        └── MochiTabBar.kt      # 悬浮胶囊标签栏
-installer/setup.nsi             # NSIS 中文安装向导
-CHANGELOG.md                    # 版本更新记录（Release 说明由此生成）
-```
+鈹溾攢鈹€ Main.kt                     # 鍏ュ彛锛氱獥鍙ｃ€佹墭鐩樸€佺洃鎺х紪鎺掋€佷綆鐢甸噺鎻愰啋
+鈹溾攢鈹€ interop/HidNative.kt        # HID 鏋氫妇銆丗eature 璇诲啓涓庡苟鍙戦攣锛圝NA锛?鈹溾攢鈹€ services/
+鈹?  鈹溾攢鈹€ MchoseHidProtocol.kt    # HID 鍘傚晢閫氶亾鏋氫妇涓?ACK 鍏叡灏佽
+鈹?  鈹溾攢鈹€ MchoseBatteryReader.kt  # 鐢甸噺鍗忚瑙ｆ瀽
+鈹?  鈹溾攢鈹€ MouseConfigService.kt   # DPI / 鍥炴姤鐜囪鍐欏崗璁?鈹?  鈹溾攢鈹€ BatteryMonitor.kt       # 杞璋冨害锛堝崗绋嬶級
+鈹?  鈹溾攢鈹€ NativeTrayIcon.kt       # 绯荤粺鎵樼洏鍥炬爣涓庣偣鍑讳簨浠?鈹?  鈹溾攢鈹€ SingleInstance.kt       # 鍗曞疄渚嬫枃浠堕攣涓庝簩娆″惎鍔ㄥ敜閱?鈹?  鈹溾攢鈹€ AppSettings.kt          # 璁剧疆鎸佷箙鍖栵紙JSON锛?鈹?  鈹溾攢鈹€ Autostart.kt            # 寮€鏈鸿嚜鍚紙娉ㄥ唽琛級
+鈹?  鈹斺攢鈹€ UpdateChecker.kt        # GitHub Releases 鏇存柊妫€鏌?鈹斺攢鈹€ ui/
+    鈹溾攢鈹€ App.kt                  # 涓変釜椤甸潰 + 鍏充簬寮圭獥
+    鈹溾攢鈹€ Theme.kt                # miuix 涓婚锛堟祬鑹?娣辫壊/璺熼殢绯荤粺锛?    鈹斺攢鈹€ mochi/                  # 鎸?mochi-compose 瑙勮寖绉绘鐨勭粍浠?        鈹溾攢鈹€ MochiMotion.kt      # G2 杩炵画瓒呮き鍦嗐€佹寜鍘嬬缉鏀俱€佸垎娈佃兌鍥婁笌鐘舵€佹爣绛?        鈹溾攢鈹€ MochiList.kt        # 鍒嗙粍鍗＄墖 / 琛?/ 寮€鍏?/ 涓绘寜閽?/ 涓嬫媺
+        鈹斺攢鈹€ MochiTabBar.kt      # 鎮诞鑳跺泭鏍囩鏍?installer/setup.nsi             # NSIS 涓枃瀹夎鍚戝
+CHANGELOG.md                    # 鐗堟湰鏇存柊璁板綍锛圧elease 璇存槑鐢辨鐢熸垚锛?```
 
-### 技术栈
+### 鎶€鏈爤
 
-| 环节 | 选择 |
+| 鐜妭 | 閫夋嫨 |
 | --- | --- |
-| 语言 / UI | Kotlin + Compose Multiplatform |
-| 设计语言 | miuix（MIUI/HyperOS 配色与组件）+ mochi-compose 布局规范 |
-| HID 访问 | JNA（`hid.dll` / `setupapi` / `kernel32`） |
-| 轮询调度 | Kotlin Coroutines |
-| 系统托盘 | `java.awt.SystemTray` 自绘图标 + Compose 自绘右键菜单 + Win32 窗口激活 |
-| 打包分发 | jpackage（MSI）+ NSIS（中文安装向导） |
+| 璇█ / UI | Kotlin + Compose Multiplatform |
+| 璁捐璇█ | miuix锛圡IUI/HyperOS 閰嶈壊涓庣粍浠讹級+ mochi-compose 甯冨眬瑙勮寖 |
+| HID 璁块棶 | JNA锛坄hid.dll` / `setupapi` / `kernel32`锛?|
+| 杞璋冨害 | Kotlin Coroutines |
+| 绯荤粺鎵樼洏 | `java.awt.SystemTray` 鑷粯鍥炬爣 + Compose 鑷粯鍙抽敭鑿滃崟 + Win32 绐楀彛婵€娲?|
+| 鎵撳寘鍒嗗彂 | jpackage锛圡SI锛? NSIS锛堜腑鏂囧畨瑁呭悜瀵硷級 |
 
 ---
 
 ## English
 
-Rewritten in **Kotlin + Compose Multiplatform** (migrated from WPF in v2.0), inspired by the iOS-style design language of [mochi-compose](https://github.com/feice11/mochi-compose): grouped cards, hairline dividers, and a floating pill tab bar. Installers bundle the JRE runtime — double-click and run, with no .NET or Java installation required.
+Rewritten in **Kotlin + Compose Multiplatform** (migrated from WPF in v2.0), inspired by the iOS-style design language of [mochi-compose](https://github.com/feice11/mochi-compose): grouped cards, hairline dividers, and a floating pill tab bar. Installers bundle the JRE runtime 鈥?double-click and run, with no .NET or Java installation required.
 
 ### Features
 
 **Accurate Battery Monitoring**
 
-- Reads the raw **0–100% battery percentage** directly from the vendor HID protocol, with **two-sample debounce confirmation** and wireless online bit (`linked`) validation to eliminate wake-up jitter and stale offline frames
+- Reads the raw **0鈥?00% battery percentage** directly from the vendor HID protocol, with **two-sample debounce confirmation** and wireless online bit (`linked`) validation to eliminate wake-up jitter and stale offline frames
 - **Charging Voltage Spike Smoothing**: Suppresses the firmware's instant jump to 100% caused by lithium terminal voltage rise when plugged in, ramping smoothly by real elapsed time (while transparently displaying the raw firmware value) until the firmware reports *Full*
 - Distinguishes **Charging / Full / Discharging** and detects **USB Wired / 2.4G Wireless / Bluetooth**, with a background read-only listener for proactive `Report 0x13` pushes for instant plug/unplug updates
 - Preserves the **last valid reading and timestamp** labeled as *Sleeping* when the mouse enters sleep mode (firmware reports all zeros), instead of dropping to `--`
@@ -165,8 +128,8 @@ Rewritten in **Kotlin + Compose Multiplatform** (migrated from WPF in v2.0), ins
 
 **Mouse Configuration**
 
-- **DPI**: Visual 3×2 stage grid showing all 6 stages at a glance; click any card to select the active stage, pick a quick preset chip or dropdown value, or enter a **custom value (100–42000, ±100 stepper)**
-- **Polling Rate**: Visual 3×2 pill grid (**125 / 500 / 1000 / 2000 / 4000 / 8000 Hz**), **auto-read on startup**, persisted in onboard mouse memory
+- **DPI**: Visual 3脳2 stage grid showing all 6 stages at a glance; click any card to select the active stage, pick a quick preset chip or dropdown value, or enter a **custom value (100鈥?2000, 卤100 stepper)**
+- **Polling Rate**: Visual 3脳2 pill grid (**125 / 500 / 1000 / 2000 / 4000 / 8000 Hz**), **auto-read on startup**, persisted in onboard mouse memory
 - **Auto-read on startup**: Loads current DPI stages and polling rate automatically and shares a mutex lock on the HID channel so configuration writes never collide with battery polling
 
 **Everyday Convenience**
@@ -174,7 +137,7 @@ Rewritten in **Kotlin + Compose Multiplatform** (migrated from WPF in v2.0), ins
 - **Single-Instance Guard**: Re-launching the shortcut brings the existing tray window to the foreground instead of spawning duplicates
 - **System Tray Resident**: Left-click the tray icon to open or restore the main window; right-click for status summary and Open / Refresh / Exit
 - **Silent Autostart**: Registers a per-user Windows Run entry (no admin privileges required) with `--minimized`, starting silently in the system tray without popping up the main window
-- **Low-Battery Alert**: Sends a tray notification once when battery drops to or below the threshold (10–50%, default 30%) and automatically re-arms after charging back up
+- **Low-Battery Alert**: Sends a tray notification once when battery drops to or below the threshold (10鈥?0%, default 30%) and automatically re-arms after charging back up
 - **Refresh Interval**: Configurable 15 / 30 / 90 s intervals applied immediately; manual refresh runs asynchronously in the background
 - **Update Checker**: Checks GitHub Releases on startup (can be toggled off) and includes an in-app changelog viewer
 
@@ -203,7 +166,7 @@ Battery (`0x11` report family):
 DPI / Polling Rate (same vendor report family):
 
 - Write DPI `SET_FEATURE(0x11, ~0x40, ...)`: wired/2.4G active index + 6 raw DPI values (`u16 LE`) + active stage count
-- Write polling rate `SET_FEATURE(0x11, ~0x41, usbRate, freeRate)`: `0→125, 1→500, 2→1000, 3→2000, 4→4000, 5→8000 Hz`
+- Write polling rate `SET_FEATURE(0x11, ~0x41, usbRate, freeRate)`: `0鈫?25, 1鈫?00, 2鈫?000, 3鈫?000, 4鈫?000, 5鈫?000 Hz`
 - Read full config `SET/GET_FEATURE(0x12, ~0x67)`: parses the 6 DPI stages, active stage index (low nibble), and wireless/wired polling rates (high nibble)
 - Proactive device push `Report 0x13` (XOR `0xFF`, subtype `0xE2` / `0x1D`): `raw[4]` charge state, `raw[5]` battery percentage
 
@@ -225,9 +188,9 @@ Download from [Releases](../../releases):
 
 Usage notes:
 
-- Double-clicking launches the main window; closing hides it to the system tray, and minimizing sends it to the taskbar — left-click the tray icon anytime to bring it back
+- Double-clicking launches the main window; closing hides it to the system tray, and minimizing sends it to the taskbar 鈥?left-click the tray icon anytime to bring it back
 - Autostart launches silently into the system tray (`--minimized`) without opening the window
-- Right-click the tray icon → **退出 (Exit)** to quit completely
+- Right-click the tray icon 鈫?**閫€鍑?(Exit)** to quit completely
 - No vendor driver or external runtime needed (JRE bundled); requires Windows 10 1903+ / Windows 11 x64
 
 ### Build from Source
@@ -261,8 +224,8 @@ makensis /DAPP_VERSION=4.2.1 /DPRODUCT_VERSION=4.2.1 installer/setup.nsi
 
 ---
 
-## 版本历史 & 许可 / Changelog & License
+## 鐗堟湰鍘嗗彶 & 璁稿彲 / Changelog & License
 
-- 更新日志 / Full changelog: [CHANGELOG.md](CHANGELOG.md)
-- 开源协议 / License: MIT License — see [LICENSE](LICENSE)
-- 致谢 / Credits: UI powered by [compose-miuix-ui/miuix](https://github.com/compose-miuix-ui/miuix) (Apache-2.0) and inspired by [mochi-compose](https://github.com/feice11/mochi-compose); HID protocol informed by [sdparklab/Voltide](https://github.com/sdparklab/Voltide), [icepie/mchose-linux](https://github.com/icepie/mchose-linux), [Tensyd/mchose-battery](https://github.com/Tensyd/mchose-battery), [LORQAQ/mchose-tray](https://github.com/LORQAQ/mchose-tray), and [HifumiDaisuki01/MchoseBatteryTray](https://github.com/HifumiDaisuki01/MchoseBatteryTray).
+- 鏇存柊鏃ュ織 / Full changelog: [CHANGELOG.md](CHANGELOG.md)
+- 寮€婧愬崗璁?/ License: MIT License 鈥?see [LICENSE](LICENSE)
+- 鑷磋阿 / Credits: UI powered by [compose-miuix-ui/miuix](https://github.com/compose-miuix-ui/miuix) (Apache-2.0) and inspired by [mochi-compose](https://github.com/feice11/mochi-compose); HID protocol informed by [sdparklab/Voltide](https://github.com/sdparklab/Voltide), [icepie/mchose-linux](https://github.com/icepie/mchose-linux), [Tensyd/mchose-battery](https://github.com/Tensyd/mchose-battery), [LORQAQ/mchose-tray](https://github.com/LORQAQ/mchose-tray), and [HifumiDaisuki01/MchoseBatteryTray](https://github.com/HifumiDaisuki01/MchoseBatteryTray).

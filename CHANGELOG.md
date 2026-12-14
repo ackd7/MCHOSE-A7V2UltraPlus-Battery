@@ -3,6 +3,15 @@
 本文件用于生成 GitHub Release 的「更新内容」段落。发布新版本时，在顶部新增一节，
 标题格式为 `## vX.Y.Z`，CI 会按版本号自动截取对应小节。
 
+## [5.0.0] - 2026-12-14
+
+### 变更与修复
+- 全栈原生 Rust + Direct2D 1.1 / DirectWrite 重构，单文件约 733 KB，后台托盘物理工作集降至约 0.5–0.6 MB。
+- 全新「Native」（`DESIGN.md`）悬浮磨砂玻璃与晨雾微光界面，统一 Token 位于 `src/ui/tokens.rs`。
+- 修复协议 ACK 报告 ID 与单调时钟预算校验、同轮四元组双采样防抖、双通道独立 DPI 档位保护、低电提醒充电即时重置。
+- 修复 `settings.json` UTF-8 BOM 兼容与原子替换落盘、休眠唤醒/热插拔秒级刷新、Explorer 重启托盘自愈、旧版 `instance.lock` 内核排他锁真实持有判定。
+- 升级时自动清理旧 JRE 目录，并修复 CI `workflow_dispatch` 版本映射。
+
 ## v4.2.1
 
 ### 修复
