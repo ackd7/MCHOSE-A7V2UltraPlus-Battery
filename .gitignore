@@ -1,20 +1,7 @@
-## 构建输出
-.gradle/
-build/
-app/build/
-dist/
-publish/
-
-## IDE / 编辑器
-.vscode/
-.idea/
-*.iml
-
-## Kotlin
-*.class
+/target/
+/dist/
 *.log
-.kotlin/
-
-## 其他
+*.res
+*.o
 .DS_Store
 Thumbs.db
