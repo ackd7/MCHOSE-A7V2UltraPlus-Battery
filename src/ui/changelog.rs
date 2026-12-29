@@ -2,6 +2,14 @@
 
 pub const RECENT_CHANGES: &[(&str, &[&str])] = &[
     (
+        "5.0.1",
+        &[
+            "修复从 4K 切换至 2K 显示器（100% / 125% 缩放，16–20 px）时托盘图标发糊的问题",
+            "托盘 DPI 改由任务栏所在显示器实时读取（GetDpiForMonitor）并监听 WM_DISPLAYCHANGE，热换屏或改缩放比例立即重绘",
+            "针对 16–22 px 小尺寸启用 1px 整数像素对齐边框、收紧内边距并采用 GDI_CLASSIC 像素对齐字形渲染，大幅提升数字锐度",
+        ],
+    ),
+    (
         "5.0.0",
         &[
             "全栈原生 Rust + Direct2D 1.1 / DirectWrite 重构：单文件体积缩小 98%，后台托盘内存降至约 2–5 MB，零 JVM 运行时开销",

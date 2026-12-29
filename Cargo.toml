@@ -1,6 +1,6 @@
 [package]
 name = "mchose-a7v2-battery"
-version = "5.0.0"
+version = "5.0.1"
 edition = "2021"
 authors = ["ackd7"]
 description = "Ultra-lightweight native Rust battery monitor & DPI/polling-rate studio for MCHOSE A7 V2 Ultra+"

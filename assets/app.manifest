@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <assembly xmlns="urn:schemas-microsoft-com:asm.v1" manifestVersion="1.0" xmlns:asmv3="urn:schemas-microsoft-com:asm.v3">
-  <assemblyIdentity version="5.0.0.0" processorArchitecture="*" name="ackd7.MCHOSE.A7V2UltraPlus.Battery" type="win32"/>
+  <assemblyIdentity version="5.0.1.0" processorArchitecture="*" name="ackd7.MCHOSE.A7V2UltraPlus.Battery" type="win32"/>
   <description>MCHOSE A7 V2 Ultra+ Battery</description>
   <dependency>
     <dependentAssembly>

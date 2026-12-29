@@ -14,13 +14,13 @@ use windows::Win32::Graphics::Direct2D::{
     D2D1_DASH_STYLE_SOLID, D2D1_ELLIPSE, D2D1_FACTORY_TYPE_SINGLE_THREADED,
     D2D1_FEATURE_LEVEL_DEFAULT, D2D1_LINE_JOIN_ROUND, D2D1_RENDER_TARGET_PROPERTIES,
     D2D1_RENDER_TARGET_TYPE_DEFAULT, D2D1_RENDER_TARGET_USAGE_NONE, D2D1_ROUNDED_RECT,
-    D2D1_STROKE_STYLE_PROPERTIES,
+    D2D1_STROKE_STYLE_PROPERTIES, D2D1_TEXT_ANTIALIAS_MODE_GRAYSCALE,
 };
 use windows::Win32::Graphics::DirectWrite::{
     DWriteCreateFactory, IDWriteFactory, IDWriteTextLayout, IDWriteTextLayout1,
     DWRITE_FACTORY_TYPE_SHARED, DWRITE_FONT_STRETCH_NORMAL, DWRITE_FONT_STYLE_NORMAL,
-    DWRITE_FONT_WEIGHT_BOLD, DWRITE_TEXT_METRICS, DWRITE_TEXT_RANGE,
-    DWRITE_WORD_WRAPPING_NO_WRAP,
+    DWRITE_FONT_WEIGHT_BOLD, DWRITE_PIXEL_GEOMETRY_FLAT, DWRITE_RENDERING_MODE_GDI_CLASSIC,
+    DWRITE_TEXT_METRICS, DWRITE_TEXT_RANGE, DWRITE_WORD_WRAPPING_NO_WRAP,
 };
 use windows::Win32::Graphics::Dwm::{
     DwmSetWindowAttribute, DWMWA_WINDOW_CORNER_PREFERENCE, DWMWCP_ROUND,
@@ -28,19 +28,21 @@ use windows::Win32::Graphics::Dwm::{
 use windows::Win32::Graphics::Dxgi::Common::DXGI_FORMAT_B8G8R8A8_UNORM;
 use windows::Win32::Graphics::Gdi::{
     BeginPaint, CreateBitmap, CreateCompatibleDC, CreateDIBSection, DeleteDC, DeleteObject,
-    EndPaint, GetMonitorInfoW, InvalidateRect, MonitorFromPoint, SelectObject, BITMAPINFO,
-    BITMAPINFOHEADER, BI_RGB, DIB_RGB_COLORS, HBITMAP, MONITORINFO, MONITOR_DEFAULTTONEAREST,
-    PAINTSTRUCT,
+    EndPaint, GetMonitorInfoW, InvalidateRect, MonitorFromPoint, MonitorFromWindow, SelectObject,
+    BITMAPINFO, BITMAPINFOHEADER, BI_RGB, DIB_RGB_COLORS, HBITMAP, MONITORINFO,
+    MONITOR_DEFAULTTONEAREST, MONITOR_DEFAULTTOPRIMARY, PAINTSTRUCT,
 };
 use windows::Win32::System::LibraryLoader::GetModuleHandleW;
-use windows::Win32::UI::HiDpi::{GetDpiForSystem, GetDpiForWindow, GetSystemMetricsForDpi};
+use windows::Win32::UI::HiDpi::{
+    GetDpiForMonitor, GetDpiForSystem, GetDpiForWindow, GetSystemMetricsForDpi, MDT_EFFECTIVE_DPI,
+};
 use windows::Win32::UI::Input::KeyboardAndMouse::{ReleaseCapture, SetCapture, VK_ESCAPE};
 use windows::Win32::UI::Shell::{
     Shell_NotifyIconW, NIF_ICON, NIF_INFO, NIF_MESSAGE, NIF_TIP, NIIF_WARNING, NIM_ADD, NIM_DELETE,
     NIM_MODIFY, NOTIFYICONDATAW,
 };
 use windows::Win32::UI::WindowsAndMessaging::{
-    CreateIconIndirect, CreateWindowExW, DefWindowProcW, DestroyIcon, DestroyWindow,
+    CreateIconIndirect, CreateWindowExW, DefWindowProcW, DestroyIcon, DestroyWindow, FindWindowW,
     GetCursorPos, GetWindowLongPtrW, LoadCursorW, PostMessageW, RegisterClassW,
     SetForegroundWindow, SetWindowLongPtrW, ShowWindow, CREATESTRUCTW, CS_HREDRAW, CS_VREDRAW,
     GWLP_USERDATA, HICON, IDC_ARROW, ICONINFO, SM_CXSMICON, SW_SHOW, WM_ACTIVATE, WM_CREATE,
@@ -241,9 +243,27 @@ fn copy_wide_trunc(dst: &mut [u16], text: &str) {
     dst[n] = 0;
 }
 
+fn live_taskbar_dpi() -> u32 {
+    unsafe {
+        if let Ok(tray_hwnd) = FindWindowW(w!("Shell_TrayWnd"), None) {
+            if !tray_hwnd.0.is_null() {
+                let hmon = MonitorFromWindow(tray_hwnd, MONITOR_DEFAULTTOPRIMARY);
+                let mut dpi_x = 0u32;
+                let mut dpi_y = 0u32;
+                if GetDpiForMonitor(hmon, MDT_EFFECTIVE_DPI, &mut dpi_x, &mut dpi_y).is_ok()
+                    && dpi_x >= 96
+                {
+                    return dpi_x;
+                }
+            }
+        }
+        GetDpiForSystem().max(96)
+    }
+}
+
 fn native_tray_pixel_size() -> i32 {
     unsafe {
-        let dpi = GetDpiForSystem();
+        let dpi = live_taskbar_dpi();
         if dpi > 0 {
             let cx = GetSystemMetricsForDpi(SM_CXSMICON, dpi);
             if cx >= 16 {
@@ -251,7 +271,7 @@ fn native_tray_pixel_size() -> i32 {
             }
             return (((16.0 * (dpi as f32) / 96.0).round()) as i32).clamp(16, 64);
         }
-        32
+        20
     }
 }
 
@@ -388,9 +408,20 @@ fn render_tray_hicon(
             };
 
             // 1) 1:1 rounded-square transparent border
-            let stroke_px = (s * 0.082).round().max(2.0);
-            let inset = stroke_px * 0.5 + 0.25;
-            let corner_r = s * 0.15;
+            // On 16–22px (2K 100%/125%), snap a crisp 1px stroke to exact .5 pixel centers so
+            // straight edges never smear across 3px via subpixel antialiasing.
+            let compact = size <= 22;
+            let (stroke_px, inset, corner_r) = if compact {
+                (1.0f32, 0.5f32, (s * 0.16).round().clamp(2.0, 3.0))
+            } else {
+                let st = (s * 0.082).round().max(2.0);
+                let ins = if (st as i32) % 2 == 1 {
+                    (st * 0.5).floor() + 0.5
+                } else {
+                    st * 0.5
+                };
+                (st, ins, s * 0.15)
+            };
             let frame = D2D1_ROUNDED_RECT {
                 rect: D2D_RECT_F {
                     left: inset,
@@ -411,20 +442,49 @@ fn render_tray_hicon(
             }
 
             // 2) Generous inner padding + visually centered bold digits / Zzz
-            let inner_margin = stroke_px + s * 0.145;
+            let inner_margin = if compact {
+                stroke_px + 1.5
+            } else {
+                stroke_px + s * 0.145
+            };
             let max_w = (s - inner_margin * 2.0).max(6.0);
             let max_h = (s - inner_margin * 2.0).max(6.0);
 
             let (label, target_h_ratio, tracking, shift_x, shift_y) = if let Some(pct) = percent {
                 let p = pct.clamp(0, 100);
-                let ratio = if p >= 100 { 0.56 } else { 0.72 };
-                let trk = if p >= 100 { -0.55 } else { -0.15 };
-                let sx = if charging { -s * 0.035 } else { 0.0 };
-                let sy = if charging { s * 0.035 } else { 0.0 };
+                let ratio = if compact {
+                    if p >= 100 { 0.62 } else { 0.78 }
+                } else if p >= 100 {
+                    0.56
+                } else {
+                    0.72
+                };
+                let trk = if p >= 100 {
+                    if compact { -0.45 } else { -0.55 }
+                } else if compact {
+                    -0.10
+                } else {
+                    -0.15
+                };
+                let sx = if charging { -s * 0.03 } else { 0.0 };
+                let sy = if charging { s * 0.03 } else { 0.0 };
                 (p.to_string(), ratio, trk, sx, sy)
             } else {
-                ("Zzz".to_string(), 0.54, -0.45, 0.0, 0.0)
+                ("Zzz".to_string(), if compact { 0.58 } else { 0.54 }, -0.40, 0.0, 0.0)
             };
+
+            if compact {
+                dc_rt.SetTextAntialiasMode(D2D1_TEXT_ANTIALIAS_MODE_GRAYSCALE);
+                if let Ok(params) = dwrite.CreateCustomRenderingParams(
+                    1.8,
+                    0.5,
+                    0.0,
+                    DWRITE_PIXEL_GEOMETRY_FLAT,
+                    DWRITE_RENDERING_MODE_GDI_CLASSIC,
+                ) {
+                    dc_rt.SetTextRenderingParams(&params);
+                }
+            }
 
             if let Ok(text_brush) = dc_rt.CreateSolidColorBrush(&text_col, None) {
                 draw_fitted_centered_glyphs(
@@ -436,6 +496,7 @@ fn render_tray_hicon(
                     tracking,
                     s * 0.5 + shift_x,
                     s * 0.5 + shift_y,
+                    compact,
                     &text_brush,
                 );
             }
@@ -444,8 +505,12 @@ fn render_tray_hicon(
 
             // 3) Charging emerald badge with true transparent circular cutout at top-right
             if percent.is_some() && charging {
-                let badge_r = (s * 0.175).max(3.0);
-                let cut_r = badge_r + (s * 0.038).max(0.85);
+                let badge_r = if compact {
+                    (s * 0.165).max(2.8)
+                } else {
+                    (s * 0.175).max(3.0)
+                };
+                let cut_r = badge_r + if compact { 0.75 } else { (s * 0.038).max(0.85) };
                 let cx = s - badge_r - 0.3;
                 let cy = badge_r + 0.3;
 
@@ -574,6 +639,7 @@ fn draw_fitted_centered_glyphs(
     tracking: f32,
     center_x: f32,
     center_y: f32,
+    pixel_snap: bool,
     brush: &windows::Win32::Graphics::Direct2D::ID2D1SolidColorBrush,
 ) {
     unsafe {
@@ -582,6 +648,9 @@ fn draw_fitted_centered_glyphs(
             return;
         }
         let mut size_px = (max_h * 1.50).max(8.0);
+        if pixel_snap {
+            size_px = size_px.round();
+        }
         let box_w = 128.0f32;
         let box_h = 128.0f32;
 
@@ -597,7 +666,12 @@ fn draw_fitted_centered_glyphs(
                 w!("en-US"),
             ) {
                 let _ = fmt.SetWordWrapping(DWRITE_WORD_WRAPPING_NO_WRAP);
-                if let Ok(layout) = dwrite.CreateTextLayout(&wide, &fmt, box_w, box_h) {
+                let layout_res = if pixel_snap {
+                    dwrite.CreateGdiCompatibleTextLayout(&wide, &fmt, box_w, box_h, 1.0, None, true)
+                } else {
+                    dwrite.CreateTextLayout(&wide, &fmt, box_w, box_h)
+                };
+                if let Ok(layout) = layout_res {
                     if let Ok(l1) =
                         windows::core::Interface::cast::<IDWriteTextLayout1>(&layout)
                     {
@@ -632,12 +706,16 @@ fn draw_fitted_centered_glyphs(
                     }
                 }
             }
-            size_px -= 0.5;
+            size_px -= if pixel_snap { 0.5 } else { 0.5 };
         }
 
         if let Some((layout, ink_left, cap_top, ink_w, cap_h)) = chosen {
-            let draw_x = center_x - (ink_left + ink_w * 0.5);
-            let draw_y = center_y - (cap_top + cap_h * 0.5);
+            let mut draw_x = center_x - (ink_left + ink_w * 0.5);
+            let mut draw_y = center_y - (cap_top + cap_h * 0.5);
+            if pixel_snap {
+                draw_x = draw_x.round();
+                draw_y = draw_y.round();
+            }
             rt.DrawTextLayout(
                 D2D_POINT_2F {
                     x: draw_x,
