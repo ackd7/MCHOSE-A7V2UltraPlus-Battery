@@ -17,10 +17,11 @@ use windows::Win32::Graphics::Direct2D::{
     D2D1_STROKE_STYLE_PROPERTIES, D2D1_TEXT_ANTIALIAS_MODE_GRAYSCALE,
 };
 use windows::Win32::Graphics::DirectWrite::{
-    DWriteCreateFactory, IDWriteFactory, IDWriteTextLayout, IDWriteTextLayout1,
+    DWriteCreateFactory, IDWriteFactory, IDWriteFactory2, IDWriteTextLayout, IDWriteTextLayout1,
     DWRITE_FACTORY_TYPE_SHARED, DWRITE_FONT_STRETCH_NORMAL, DWRITE_FONT_STYLE_NORMAL,
-    DWRITE_FONT_WEIGHT_BOLD, DWRITE_PIXEL_GEOMETRY_FLAT, DWRITE_RENDERING_MODE_GDI_CLASSIC,
-    DWRITE_TEXT_METRICS, DWRITE_TEXT_RANGE, DWRITE_WORD_WRAPPING_NO_WRAP,
+    DWRITE_FONT_WEIGHT_BOLD, DWRITE_GRID_FIT_MODE_ENABLED, DWRITE_PIXEL_GEOMETRY_FLAT,
+    DWRITE_RENDERING_MODE_GDI_CLASSIC, DWRITE_TEXT_METRICS, DWRITE_TEXT_RANGE,
+    DWRITE_WORD_WRAPPING_NO_WRAP,
 };
 use windows::Win32::Graphics::Dwm::{
     DwmSetWindowAttribute, DWMWA_WINDOW_CORNER_PREFERENCE, DWMWCP_ROUND,
@@ -412,15 +413,10 @@ fn render_tray_hicon(
             // straight edges never smear across 3px via subpixel antialiasing.
             let compact = size <= 22;
             let (stroke_px, inset, corner_r) = if compact {
-                (1.0f32, 0.5f32, (s * 0.16).round().clamp(2.0, 3.0))
+                (1.0f32, 0.5f32, (s * 0.16).round().max(2.0))
             } else {
-                let st = (s * 0.082).round().max(2.0);
-                let ins = if (st as i32) % 2 == 1 {
-                    (st * 0.5).floor() + 0.5
-                } else {
-                    st * 0.5
-                };
-                (st, ins, s * 0.15)
+                let stroke = (s * 0.082).round().max(2.0);
+                (stroke, stroke * 0.5 + 0.25, s * 0.15)
             };
             let frame = D2D1_ROUNDED_RECT {
                 rect: D2D_RECT_F {
@@ -466,23 +462,27 @@ fn render_tray_hicon(
                 } else {
                     -0.15
                 };
-                let sx = if charging { -s * 0.03 } else { 0.0 };
-                let sy = if charging { s * 0.03 } else { 0.0 };
+                let sx = if charging { -s * 0.035 } else { 0.0 };
+                let sy = if charging { s * 0.035 } else { 0.0 };
                 (p.to_string(), ratio, trk, sx, sy)
             } else {
-                ("Zzz".to_string(), if compact { 0.58 } else { 0.54 }, -0.40, 0.0, 0.0)
+                ("Zzz".to_string(), 0.54, -0.45, 0.0, 0.0)
             };
 
             if compact {
                 dc_rt.SetTextAntialiasMode(D2D1_TEXT_ANTIALIAS_MODE_GRAYSCALE);
-                if let Ok(params) = dwrite.CreateCustomRenderingParams(
-                    1.8,
-                    0.5,
-                    0.0,
-                    DWRITE_PIXEL_GEOMETRY_FLAT,
-                    DWRITE_RENDERING_MODE_GDI_CLASSIC,
-                ) {
-                    dc_rt.SetTextRenderingParams(&params);
+                if let Ok(factory2) = windows::core::Interface::cast::<IDWriteFactory2>(&dwrite) {
+                    if let Ok(params) = factory2.CreateCustomRenderingParams(
+                        1.8,
+                        0.5,
+                        0.0,
+                        0.0,
+                        DWRITE_PIXEL_GEOMETRY_FLAT,
+                        DWRITE_RENDERING_MODE_GDI_CLASSIC,
+                        DWRITE_GRID_FIT_MODE_ENABLED,
+                    ) {
+                        let _ = dc_rt.SetTextRenderingParams(&params);
+                    }
                 }
             }
 
@@ -506,7 +506,7 @@ fn render_tray_hicon(
             // 3) Charging emerald badge with true transparent circular cutout at top-right
             if percent.is_some() && charging {
                 let badge_r = if compact {
-                    (s * 0.165).max(2.8)
+                    (s * 0.16).max(2.6)
                 } else {
                     (s * 0.175).max(3.0)
                 };
@@ -667,7 +667,7 @@ fn draw_fitted_centered_glyphs(
             ) {
                 let _ = fmt.SetWordWrapping(DWRITE_WORD_WRAPPING_NO_WRAP);
                 let layout_res = if pixel_snap {
-                    dwrite.CreateGdiCompatibleTextLayout(&wide, &fmt, box_w, box_h, 1.0, None, true)
+                    dwrite.CreateGdiCompatibleTextLayout(&wide, &fmt, box_w, box_h, 1.0, None, false)
                 } else {
                     dwrite.CreateTextLayout(&wide, &fmt, box_w, box_h)
                 };
@@ -706,7 +706,7 @@ fn draw_fitted_centered_glyphs(
                     }
                 }
             }
-            size_px -= if pixel_snap { 0.5 } else { 0.5 };
+            size_px -= 0.5;
         }
 
         if let Some((layout, ink_left, cap_top, ink_w, cap_h)) = chosen {
