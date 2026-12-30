@@ -409,11 +409,12 @@ fn render_tray_hicon(
             };
 
             // 1) 1:1 rounded-square transparent border
-            // On 16–22px (2K 100%/125%), snap a crisp 1px stroke to exact .5 pixel centers so
-            // straight edges never smear across 3px via subpixel antialiasing.
+            // On 16–22px (2K 100%/125%), use a clean ~1.5–1.6px stroke flush to outer edge so
+            // the frame reads solid without smearing, with comfortable inner breathing room.
             let compact = size <= 22;
             let (stroke_px, inset, corner_r) = if compact {
-                (1.0f32, 0.5f32, (s * 0.16).round().max(2.0))
+                let st = (s * 0.08).clamp(1.35, 1.6);
+                (st, st * 0.5, (s * 0.16).round().clamp(2.0, 3.0))
             } else {
                 let stroke = (s * 0.082).round().max(2.0);
                 (stroke, stroke * 0.5 + 0.25, s * 0.15)
@@ -439,7 +440,7 @@ fn render_tray_hicon(
 
             // 2) Generous inner padding + visually centered bold digits / Zzz
             let inner_margin = if compact {
-                stroke_px + 1.5
+                stroke_px + 2.2
             } else {
                 stroke_px + s * 0.145
             };
@@ -449,7 +450,7 @@ fn render_tray_hicon(
             let (label, target_h_ratio, tracking, shift_x, shift_y) = if let Some(pct) = percent {
                 let p = pct.clamp(0, 100);
                 let ratio = if compact {
-                    if p >= 100 { 0.62 } else { 0.78 }
+                    if p >= 100 { 0.56 } else { 0.68 }
                 } else if p >= 100 {
                     0.56
                 } else {
@@ -462,11 +463,11 @@ fn render_tray_hicon(
                 } else {
                     -0.15
                 };
-                let sx = if charging { -s * 0.035 } else { 0.0 };
-                let sy = if charging { s * 0.035 } else { 0.0 };
+                let sx = if charging { -s * 0.03 } else { 0.0 };
+                let sy = if charging { s * 0.03 } else { 0.0 };
                 (p.to_string(), ratio, trk, sx, sy)
             } else {
-                ("Zzz".to_string(), 0.54, -0.45, 0.0, 0.0)
+                ("Zzz".to_string(), if compact { 0.52 } else { 0.54 }, -0.40, 0.0, 0.0)
             };
 
             if compact {
